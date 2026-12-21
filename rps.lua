@@ -9,11 +9,11 @@ ROCK, PAPER, SCISSORS = 1, 2, 3
 LOST, TIE, WON = 0, .5, 1
 BEATS = {PAPER, SCISSORS, ROCK}
 
-local DEFAULT_ELO = 1200
-local K = 512
-local ROUNDS = 150000
+local DEFAULT_ELO = 1500
+local K = 64
+local ROUNDS = 2 ^ 12
 local BANNED = {
-	rando_bot = true,
+	--rando_bot = true,
 	rock_bot = true,
 	paper_bot = true,
 	scissor_bot = true,
@@ -80,9 +80,9 @@ local function match(botA, botB, rounds)
 		end
 	end
 	local exA = 1 / (1 + 10 ^ ((botB.elo - botA.elo) / 400))
-	local exB = 1 - exA
-	botA.elo = botA.elo + K * (scoreA / rounds - exA)
-	botB.elo = botB.elo + K * (scoreB / rounds - exB)
+	local delta = math.floor(K * (scoreA / rounds - exA))
+	botA.elo = botA.elo + delta
+	botB.elo = botB.elo - delta
 	return scoreA - scoreB
 end
 
@@ -119,16 +119,16 @@ local function main()
 	end)
 
 	printf("Tournament with %d bots, %d rounds per match\n", #bots, ROUNDS)
-	printf("%-15s | %7s | %7s | %7s | %7s",
+	printf("%-15s | %5s | %5s | %5s | %5s",
 		"Bot", "WINS", "DRAWS", "LOSES", "ELO")
 	print(
 		string.rep("-", 15).."-+-"..
-		string.rep("-", 7).."-+-"..
-		string.rep("-", 7).."-+-"..
-		string.rep("-", 7).."-+-"..
-		string.rep("-", 7))
+		string.rep("-", 5).."-+-"..
+		string.rep("-", 5).."-+-"..
+		string.rep("-", 5).."-+-"..
+		string.rep("-", 5))
 	for _, bot in ipairs(bots) do
-		printf("%-15s | %7d | %7d | %7d | %7.2f",
+		printf("%-15s | %5d | %5d | %5d | %5d",
 			bot.name, bot.wins, bot.draws, bot.loses, bot.elo)
 	end
 end
