@@ -11,7 +11,7 @@ BEATS = {PAPER, SCISSORS, ROCK}
 
 local DEFAULT_ELO = 1500
 local K = 64
-local ROUNDS = 2 ^ 12
+local ROUNDS = 2 ^ 10
 local BANNED = {
 	--rando_bot = true,
 	rock_bot = true,
@@ -53,7 +53,7 @@ local function add_move(moves, me, opp)
 	else
 		moves[#moves+1] = {me = me, opp = opp, outcome = LOST}
 	end
-	if #moves > 100 then table.remove(moves, 1) end
+	if #moves > 64 then table.remove(moves, 1) end
 end
 
 local function match(botA, botB, rounds)

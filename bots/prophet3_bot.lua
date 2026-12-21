@@ -1,9 +1,9 @@
 -- prophet_bot
 
-local NGRAM_COUNT = 8
+local NGRAM_COUNT = 3
 
 return {
-	name = "ProphetBot8",
+	name = "ProphetBot3",
 	func = function(moves)
 		if #moves == 0 then return math.random(1, 3) end
         if #moves < NGRAM_COUNT then
@@ -17,12 +17,12 @@ return {
                 if onegrams[i] > bestmovescore then
                     bestmove = i
                     bestmovescore = onegrams[i]
-                end            
+                end
             end
             return bestmove
         end
         local ngrams = {}
-        for i = 1, math.pow(3, NGRAM_COUNT) + 1 do
+        for i = 1, math.pow(3, NGRAM_COUNT) do
             ngrams[i] = 0
         end
         for i = 1, ((#moves) - NGRAM_COUNT + 1) do
