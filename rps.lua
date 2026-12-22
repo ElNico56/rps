@@ -11,7 +11,7 @@ BEATS = {PAPER, SCISSORS, ROCK}
 
 local DEFAULT_ELO = 1500
 local K = 64
-local ROUNDS = 2 ^ 10
+local ROUNDS = 2 ^ 12
 local BANNED = {
 	--rando_bot = true,
 	rock_bot = true,
